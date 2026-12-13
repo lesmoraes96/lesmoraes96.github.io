@@ -66,7 +66,7 @@
         <p><b>Approach:</b> idempotency keys backed by a unique constraint, a transactional outbox publishing to Kafka, retry plus circuit breaker with the processor call kept outside the DB transaction, an explicit state machine, and a reconciliation job that reports ghost charges.</p>
         <p><b>Evidence:</b> failure-injection integration tests against real PostgreSQL and Kafka (Testcontainers) in CI, and six ADRs explaining each trade-off.</p>
         <div class="chips"><span>Java 17</span><span>Spring Boot</span><span>Kafka</span><span>PostgreSQL</span><span>Resilience4j</span><span>Testcontainers</span></div>
-        <div class="links"><a href="https://github.com/lesmoraes96/payments-orchestrator">Code</a><a href="https://github.com/lesmoraes96/payments-orchestrator/tree/main/docs/adr">Architecture decisions</a></div>
+        <div class="links"><a href="https://github.com/lesmoraes96/payments-orchestrator">Code</a><a href="https://payments-resilience-demo.streamlit.app/">Live demo</a><a href="https://github.com/lesmoraes96/payments-orchestrator/tree/main/docs/adr">Architecture decisions</a></div>
       </article>
 
       <article class="card">
