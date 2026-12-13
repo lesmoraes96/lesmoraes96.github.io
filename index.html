@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luís Eduardo Moraes · Senior Software Engineer</title>
+<meta name="description" content="Senior Software Engineer focused on card payments: correctness, resilience and architecture. Java, Spring Boot, Kafka, AWS.">
+<style>
+  :root{--bg:#fbfbfa;--fg:#1c1f23;--muted:#5d6670;--line:#e3e5e8;--card:#fff;--accent:#0b6e4f;--accent-fg:#fff}
+  @media (prefers-color-scheme:dark){:root{--bg:#0f1214;--fg:#e8eaed;--muted:#9aa4ad;--line:#262c31;--card:#161a1d;--accent:#4cc79a;--accent-fg:#06281d}}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:820px;margin:0 auto;padding:0 24px}
+  nav{display:flex;gap:20px;justify-content:flex-end;padding:20px 0;font-size:15px}
+  nav a{color:var(--muted);text-decoration:none}
+  nav a:hover{color:var(--fg)}
+  header{padding:56px 0 40px}
+  h1{font-size:clamp(34px,6vw,52px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+  .tag{font-size:clamp(18px,2.6vw,22px);color:var(--muted);margin:0 0 28px;max-width:34em}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:15px;font-weight:500}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+  .btn:hover{border-color:var(--accent)}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  h2{font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 24px;font-weight:600}
+  .grid{display:grid;gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+  .card h3{margin:0 0 6px;font-size:20px}
+  .card h3 a{color:var(--fg);text-decoration:none}
+  .card h3 a:hover{color:var(--accent)}
+  .card p{margin:8px 0;color:var(--muted);font-size:16px}
+  .card p b{color:var(--fg);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chips span{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
+  .links{margin-top:12px;font-size:15px;display:flex;gap:16px;flex-wrap:wrap}
+  .two{display:grid;gap:28px;grid-template-columns:1fr}
+  @media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
+  ul.plain{list-style:none;padding:0;margin:0}
+  ul.plain li{padding:6px 0;border-bottom:1px solid var(--line);font-size:16px}
+  ul.plain li span{color:var(--muted);display:block;font-size:14px}
+  footer{padding:32px 0 56px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+
+  <header>
+    <h1>Luís Eduardo Moraes</h1>
+    <p class="tag">Senior Software Engineer in card payments. I care about systems that stay correct when things fail: idempotency, resilience and clear architecture.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/lesmoraes96">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/luis-eduardo-dos-santos-moraes-75954054/">LinkedIn</a>
+    </div>
+  </header>
+
+  <section id="projects">
+    <h2>Selected projects</h2>
+    <div class="grid">
+
+      <article class="card">
+        <h3><a href="https://github.com/lesmoraes96/payments-orchestrator">payments-orchestrator</a></h3>
+        <p><b>Problem:</b> a payment processor can be slow, down, or charge the customer and lose the response. A naive service double-charges or silently loses money.</p>
+        <p><b>Approach:</b> idempotency keys backed by a unique constraint, a transactional outbox publishing to Kafka, retry plus circuit breaker with the processor call kept outside the DB transaction, an explicit state machine, and a reconciliation job that reports ghost charges.</p>
+        <p><b>Evidence:</b> failure-injection integration tests against real PostgreSQL and Kafka (Testcontainers) in CI, and six ADRs explaining each trade-off.</p>
+        <div class="chips"><span>Java 17</span><span>Spring Boot</span><span>Kafka</span><span>PostgreSQL</span><span>Resilience4j</span><span>Testcontainers</span></div>
+        <div class="links"><a href="https://github.com/lesmoraes96/payments-orchestrator">Code</a><a href="https://github.com/lesmoraes96/payments-orchestrator/tree/main/docs/adr">Architecture decisions</a></div>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://github.com/lesmoraes96/insurance-api-hexagonal">insurance-api-hexagonal</a></h3>
+        <p>An insurance policy API structured with ports and adapters, with CI and a candid list of its own design limitations.</p>
+        <div class="chips"><span>Java</span><span>Spring Boot</span><span>Hexagonal architecture</span><span>GitHub Actions</span></div>
+        <div class="links"><a href="https://github.com/lesmoraes96/insurance-api-hexagonal">Code</a></div>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://github.com/lesmoraes96/datalogger-local">datalogger-local</a></h3>
+        <p>An ESP32 data logger for pharmaceutical clean rooms: SD logging, Modbus TCP, cloud API and Grafana dashboards, aligned with RAMI 4.0. Postgraduate capstone in Industry 4.0.</p>
+        <div class="chips"><span>ESP32</span><span>C++</span><span>Modbus TCP</span><span>IIoT</span><span>Grafana</span></div>
+        <div class="links"><a href="https://github.com/lesmoraes96/datalogger-local">Code</a></div>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://github.com/lesmoraes96/smart-agro-water">smart-agro-water</a></h3>
+        <p>A serverless predictive irrigation prototype on AWS Lambda with an LSTM forecast. MBA final project combining cloud, AI and microcontrollers.</p>
+        <div class="chips"><span>Python</span><span>AWS Lambda</span><span>LSTM</span></div>
+        <div class="links"><a href="https://github.com/lesmoraes96/smart-agro-water">Code</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I build and run backend systems in card payments, where a wrong state or a duplicated charge is a real problem. My day-to-day is Java and Spring Boot services, event-driven integration with Kafka, and cloud infrastructure on AWS and Kubernetes. Before that I worked at WEX and IBM.</p>
+    <p>I am growing toward technical leadership and architecture roles: Staff Engineer, Tech Lead and Solutions Architect. I like writing down decisions and their trade-offs, and testing the failure paths first.</p>
+    <div class="two" style="margin-top:28px">
+      <div>
+        <h2>Focus</h2>
+        <ul class="plain">
+          <li>Payments and distributed systems</li>
+          <li>Resilience and failure handling</li>
+          <li>Event-driven architecture</li>
+          <li>Cloud and observability</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Background</h2>
+        <ul class="plain">
+          <li>MBA, IT Management and Cloud Computing<span>UFSCar</span></li>
+          <li>Postgraduate, Industry 4.0<span>IFSP</span></li>
+          <li>B.Eng., Control and Automation<span>UNESP</span></li>
+          <li>AWS Certified Cloud Practitioner · ISO/IEC 27001 Internal Auditor</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Open to Staff Engineer, Tech Lead, Solutions Architect and Engineering Manager conversations. Based in Brazil, working in English and Portuguese. The best way to reach me is LinkedIn.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://www.linkedin.com/in/luis-eduardo-dos-santos-moraes-75954054/">LinkedIn</a>
+      <a class="btn" href="https://github.com/lesmoraes96">GitHub</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Luís Eduardo Moraes. The projects shown here use fictional data and are unrelated to any employer.</footer>
+</div>
+</body>
+</html>
