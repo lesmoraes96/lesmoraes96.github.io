@@ -140,6 +140,15 @@
       </article>
 
       <article class="card">
+        <h3><a href="https://github.com/lesmoraes96/reconciliation-copilot">reconciliation-copilot</a></h3>
+        <p><b>Problem:</b> reconciliation tells you what differs, but working out why is slow manual digging. An agent could help, but one that can write to payments, or that believes instructions hidden in logs, is a liability.</p>
+        <p><b>Approach:</b> a read-only MCP server and a triage agent with guardrails: no write tools exist, tool output is treated as untrusted data, and the recommended action and the human-in-the-loop flag are set by code, not by the model.</p>
+        <p><b>Evidence:</b> 18 labelled eval cases (including prompt injection and "not enough evidence") gated in CI against a deterministic baseline. The live-model path is untested here and the README says so.</p>
+        <div class="chips"><span>Python</span><span>MCP</span><span>LLM agents</span><span>Evals</span><span>Prompt-injection tests</span></div>
+        <div class="links"><a href="https://github.com/lesmoraes96/reconciliation-copilot">Code</a><a href="https://github.com/lesmoraes96/reconciliation-copilot/tree/main/docs/adr">Design decisions</a></div>
+      </article>
+
+      <article class="card">
         <h3><a href="https://github.com/lesmoraes96/insurance-api-hexagonal">insurance-api-hexagonal</a></h3>
         <p>An insurance policy API structured with ports and adapters, with CI and a candid list of its own design limitations.</p>
         <div class="chips"><span>Java</span><span>Spring Boot</span><span>Hexagonal architecture</span><span>GitHub Actions</span></div>
