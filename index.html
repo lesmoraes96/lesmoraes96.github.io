@@ -40,12 +40,21 @@
   ul.plain{list-style:none;padding:0;margin:0}
   ul.plain li{padding:6px 0;border-bottom:1px solid var(--line);font-size:16px}
   ul.plain li span{color:var(--muted);display:block;font-size:14px}
+  .tl{border-left:2px solid var(--line);margin:0 0 0 6px;padding:0 0 0 24px}
+  .job{position:relative;padding-bottom:30px}
+  .job:last-child{padding-bottom:0}
+  .job::before{content:"";position:absolute;left:-31px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+  .job h3{margin:0;font-size:19px}
+  .job .when{color:var(--muted);font-size:14px;margin:2px 0 10px}
+  .job ul{margin:0;padding-left:20px;color:var(--muted);font-size:16px}
+  .job li{margin:5px 0}
+  .job li b{color:var(--fg);font-weight:600}
   footer{padding:32px 0 56px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Side projects</a><a href="#contact">Contact</a></nav>
 
   <header>
     <h1>Luís Eduardo Moraes</h1>
@@ -56,8 +65,69 @@
     </div>
   </header>
 
+  <section id="about">
+    <h2>About</h2>
+    <p>I build and run backend systems in card payments, where a wrong state or a duplicated charge is a real problem. Over seven years I moved from banking integration, to fleet payments, to a card-payments platform, always on Java and Spring Boot services, event-driven integration and cloud infrastructure.</p>
+    <p>I am growing toward technical leadership and architecture roles: Staff Engineer, Tech Lead and Solutions Architect. I like owning a problem end to end, writing down decisions and their trade-offs, mentoring other engineers, and testing the failure paths first. Lately I also work on how AI tooling can speed up the whole software lifecycle without lowering the quality bar.</p>
+    <div class="two" style="margin-top:28px">
+      <div>
+        <h2>Focus</h2>
+        <ul class="plain">
+          <li>Payments and distributed systems</li>
+          <li>Resilience and failure handling</li>
+          <li>Event-driven architecture</li>
+          <li>Cloud, observability and AI-assisted engineering</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Background</h2>
+        <ul class="plain">
+          <li>MBA, IT Management and Cloud Computing<span>UFSCar</span></li>
+          <li>Postgraduate, Industry 4.0<span>IFSP</span></li>
+          <li>B.Eng., Control and Automation<span>UNESP</span></li>
+          <li>AWS Certified Cloud Practitioner · ISO/IEC 27001 Internal Auditor</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="tl">
+      <div class="job">
+        <h3>Senior Software Engineer · PPRO</h3>
+        <div class="when">Apr 2025 – present · Card Payments team</div>
+        <ul>
+          <li>Own backend services in <b>Java and Spring Boot</b>, taking part in architecture and technical decisions for scalability and resilience.</li>
+          <li>Deliver cloud-native applications on <b>AWS and Kubernetes</b>, from requirements to production, with CI/CD and event-driven design.</li>
+          <li>Mentor engineers through code reviews and pair and mob programming.</li>
+          <li>Apply <b>Spec-Driven Development</b> and designed an <b>AI toolkit</b> for Cursor and Claude Code (skills, MCP servers, multi-LLM workflow) plus cloud-hosted multi-agent systems with shared context, to speed up delivery.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Sr. Software Development Engineer · WEX</h3>
+        <div class="when">Jul 2022 – Apr 2025 · Fleet payments</div>
+        <ul>
+          <li>Built <b>Java and Spring Boot microservices</b> with Kafka messaging, Hibernate, Oracle and PostgreSQL, deployed on Docker, Kubernetes and AWS.</li>
+          <li>Integrated services with <b>Hardware Security Modules</b> for security-sensitive operations.</li>
+          <li>Worked with product partners on requirements and solution design, delivering through automated CI/CD pipelines.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Backend Developer · IBM</h3>
+        <div class="when">May 2020 – Jun 2022 · Banking, foreign exchange</div>
+        <ul>
+          <li>Developed and evolved banking applications in <b>Java, Python and C#</b>, across microservice and monolithic architectures in an agile team.</li>
+          <li>Integrated systems with Kafka, IBM MQ and REST; enforced quality and security with Sonar and Fortify and extensive unit testing.</li>
+          <li>Managed deployment pipelines and versions on GitLab, Docker, OpenShift and AWS.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="projects">
-    <h2>Selected projects</h2>
+    <h2>Side projects</h2>
+    <p style="margin-top:-8px;color:var(--muted)">Built in my own time, with fictional data. They are where I practice the ideas above.</p>
     <div class="grid">
 
       <article class="card">
@@ -90,32 +160,6 @@
         <div class="links"><a href="https://github.com/lesmoraes96/smart-agro-water">Code</a></div>
       </article>
 
-    </div>
-  </section>
-
-  <section id="about">
-    <h2>About</h2>
-    <p>I build and run backend systems in card payments, where a wrong state or a duplicated charge is a real problem. My day-to-day is Java and Spring Boot services, event-driven integration with Kafka, and cloud infrastructure on AWS and Kubernetes. Before that I worked at WEX and IBM.</p>
-    <p>I am growing toward technical leadership and architecture roles: Staff Engineer, Tech Lead and Solutions Architect. I like writing down decisions and their trade-offs, and testing the failure paths first.</p>
-    <div class="two" style="margin-top:28px">
-      <div>
-        <h2>Focus</h2>
-        <ul class="plain">
-          <li>Payments and distributed systems</li>
-          <li>Resilience and failure handling</li>
-          <li>Event-driven architecture</li>
-          <li>Cloud and observability</li>
-        </ul>
-      </div>
-      <div>
-        <h2>Background</h2>
-        <ul class="plain">
-          <li>MBA, IT Management and Cloud Computing<span>UFSCar</span></li>
-          <li>Postgraduate, Industry 4.0<span>IFSP</span></li>
-          <li>B.Eng., Control and Automation<span>UNESP</span></li>
-          <li>AWS Certified Cloud Practitioner · ISO/IEC 27001 Internal Auditor</li>
-        </ul>
-      </div>
     </div>
   </section>
 
